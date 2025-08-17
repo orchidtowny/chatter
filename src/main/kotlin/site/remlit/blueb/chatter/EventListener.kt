@@ -7,7 +7,10 @@ import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
 import org.bukkit.Bukkit
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
+import java.lang.Thread.sleep
 import kotlin.concurrent.thread
+import kotlin.random.Random
+import kotlin.random.nextLong
 
 class EventListener : Listener {
     @EventHandler
@@ -21,6 +24,7 @@ class EventListener : Listener {
         val text = PlainTextComponentSerializer.plainText().serialize(e.message())
 
         fun playSound() {
+            sleep(Random.nextLong(1,5) * 1000)
             val mcSound = when (sound) {
                 ChatterSoundType.ALLAY -> "minecraft:entity.allay.ambient_with_item"
                 ChatterSoundType.BAT -> "minecraft:entity.bat.ambient"
@@ -41,27 +45,17 @@ class EventListener : Listener {
                 ChatterSoundType.ZOMBIE -> "minecraft:entity.zombie.ambient"
             }
             Bukkit.getScheduler().runTask(Chatter.instance, Runnable {
-                e.player.playSound(Sound.sound(Key.key("$mcSound"), Sound.Source.PLAYER, 0.8f, 0.8f))
+                e.player.playSound(Sound.sound(Key.key(mcSound), Sound.Source.PLAYER, 0.8f, 0.8f))
             })
+            sleep(Random.nextLong(1,5) * 1000)
         }
 
         thread(name = "Chatter Speak Thread") {
             playSound()
-            if (text.length > 25) {
-                playSound()
-            }
-            if (text.length > 45) {
-                playSound()
-            }
-            if (text.length > 65) {
-                playSound()
-            }
-            if (text.length > 85) {
-                playSound()
-            }
-            if (text.length > 100) {
-                playSound()
-            }
+            if (text.length > 35) playSound()
+            if (text.length > 65) playSound()
+            if (text.length > 85) playSound()
+            if (text.length > 105) playSound()
         }
     }
 
