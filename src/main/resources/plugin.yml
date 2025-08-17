@@ -1,0 +1,7 @@
+name: chatter
+version: '2025.8.1.0'
+main: site.remlit.blueb.chatter.Chatter
+paper-plugin-loader: site.remlit.blueb.chatter.ChatterPluginLoader
+api-version: '1.19'
+load: STARTUP
+authors: [ blueb ]
